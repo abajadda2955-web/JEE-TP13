@@ -1,0 +1,24 @@
+server:
+  port: 8085
+
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            # ⚠️ REMPLACE CES VALEURS PAR TES IDENTIFIANTS GOOGLE ⚠️
+            client-id: 194801853941-kcmkkfesbr1ld6sff6ngiph48u8ktsk4.apps.googleusercontent.com
+            client-secret: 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
+            scope:
+              - openid        # Pour l'authentification OpenID Connect
+              - profile       # Pour récupérer le nom, la photo
+              - email         # Pour récupérer l'adresse email
+        provider:
+          google:
+            issuer-uri: https://accounts.google.com
+
+# Pour voir ce qui se passe (optionnel)
+logging:
+  level:
+    org.springframework.security: DEBUG

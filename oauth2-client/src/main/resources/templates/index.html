@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil - OAuth2 Demo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 400px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .btn-google {
+            display: inline-block;
+            background: #4285f4;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-google:hover {
+            background: #357ae8;
+        }
+        .btn-profile {
+            display: inline-block;
+            background: #2ecc71;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🔐 Authentification OAuth2</h1>
+    <p>Connectez-vous avec votre compte Google pour accéder à votre profil</p>
+
+    <div>
+        <!-- L'URL /oauth2/authorization/google est fournie automatiquement par Spring -->
+        <a th:href="@{/oauth2/authorization/google}" class="btn-google">
+            🚀 Se connecter avec Google
+        </a>
+    </div>
+
+    <p style="margin-top: 30px; font-size: 12px;">
+        ⚡ L'application ne stocke aucun mot de passe - Google gère la sécurité
+    </p>
+</div>
+</body>
+</html>
